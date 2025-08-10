@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pomodoro Timer</title>
+    <meta
+      name="description"
+      content="Simple Pomodoro timer with Work/Break modes"
+    />
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="bg-gray-950 text-gray-100 min-h-screen flex items-center justify-center"
+  >
+    <main class="w-full max-w-md p-6">
+      <header class="mb-6 text-center">
+        <h1 class="text-3xl font-bold tracking-tight">Pomodoro Timer</h1>
+        <p class="text-sm text-gray-400 mt-1">25-min focus • 5-min break</p>
+      </header>
+
+      <section
+        class="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 shadow-xl"
+      >
+        <!-- Mode Tabs -->
+        <div class="flex gap-2 mb-6" role="tablist" aria-label="Timer mode">
+          <button
+            id="mode-work"
+            class="flex-1 py-2 rounded-xl border border-gray-700 bg-gray-800 font-medium aria-selected:bg-green-600 aria-selected:border-green-500"
+            aria-selected="true"
+          >
+            Work
+          </button>
+          <button
+            id="mode-break"
+            class="flex-1 py-2 rounded-xl border border-gray-700 bg-gray-800 font-medium"
+          >
+            Break
+          </button>
+        </div>
+
+        <!-- Timer Display -->
+        <div class="text-center mb-6">
+          <div
+            id="timer"
+            class="font-mono text-7xl tabular-nums leading-none select-none"
+          >
+            25:00
+          </div>
+          <div id="status" class="mt-2 text-sm text-gray-400">Ready</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-3 gap-3">
+          <button
+            id="start"
+            class="px-4 py-3 rounded-xl bg-green-600 hover:bg-green-700 font-semibold"
+          >
+            Start
+          </button>
+          <button
+            id="pause"
+            class="px-4 py-3 rounded-xl bg-yellow-600 hover:bg-yellow-700 font-semibold"
+          >
+            Pause
+          </button>
+          <button
+            id="reset"
+            class="px-4 py-3 rounded-xl bg-red-600 hover:bg-red-700 font-semibold"
+          >
+            Reset
+          </button>
+        </div>
+
+        <!-- Quick Settings -->
+        <details
+          class="mt-6 rounded-xl border border-gray-800 p-4 open:bg-gray-900/60"
+        >
+          <summary class="cursor-pointer font-semibold">Quick settings</summary>
+          <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
+            <label class="flex items-center gap-2">
+              <span class="w-28 text-gray-300">Work (min)</span>
+              <input
+                id="work-min"
+                type="number"
+                min="1"
+                max="90"
+                value="25"
+                class="w-24 bg-gray-800 border border-gray-700 rounded-lg px-2 py-1"
+              />
+            </label>
+            <label class="flex items-center gap-2">
+              <span class="w-28 text-gray-300">Break (min)</span>
+              <input
+                id="break-min"
+                type="number"
+                min="1"
+                max="60"
+                value="5"
+                class="w-24 bg-gray-800 border border-gray-700 rounded-lg px-2 py-1"
+              />
+            </label>
+            <label class="flex items-center gap-2 col-span-2">
+              <input
+                id="sound-enabled"
+                type="checkbox"
+                checked
+                class="accent-green-600"
+              />
+              <span class="text-gray-300"
+                >Play a short chime when time is up</span
+              >
+            </label>
+            <button
+              id="save-settings"
+              class="col-span-2 mt-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-xl px-4 py-2 font-medium"
+            >
+              Save settings
+            </button>
+          </div>
+        </details>
+
+        <!-- Stats -->
+        <div
+          class="mt-6 text-sm text-gray-400 flex items-center justify-between"
+        >
+          <span>Completed sessions today:</span>
+          <span id="sessions-today" class="font-semibold text-gray-200">0</span>
+        </div>
+      </section>
+
+      <footer class="mt-6 text-center text-xs text-gray-500">
+        Built with Tailwind. Your settings are saved in your browser.
+      </footer>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
